@@ -85,6 +85,9 @@
    "applicationCategory": "FinanceApplication",
    "operatingSystem": "iOS 17",
    "url": "https://financesapp.es/ca/",
+   "softwareVersion": "1.0",
+   "downloadUrl": "https://apps.apple.com/app/finances-money-habits/id6829224173",
+   "installUrl": "https://apps.apple.com/app/finances-money-habits/id6829224173",
    "image": "https://financesapp.es/assets/og-image.png",
    "inLanguage": "ca",
    "author": {
@@ -145,12 +148,21 @@
     .lp-opt { display:flex; align-items:center; gap:.5rem; width:100%; background:none; border:0; cursor:pointer; padding:.45rem .6rem; border-radius:.5rem; }
     .lp-opt:hover { background:rgba(127,127,127,.12); } .lp-flag { font-size:14px; line-height:1; } .lp-opt-code { font-size:.7rem; font-weight:700; letter-spacing:.04em; }
 
-    /* ── Botón de descarga (marcador provisional hasta tener la insignia oficial) ── */
-    .appbtn { display:inline-flex; align-items:center; gap:.6rem; background:#000; color:#fff; border-radius:.9rem; padding:.55rem 1.2rem .55rem 1rem; border:1px solid rgba(255,255,255,.22); transition:transform .2s, box-shadow .2s; text-align:left; }
-    .appbtn:hover { transform:translateY(-2px); box-shadow:0 14px 34px rgba(0,0,0,.25); }
-    .appbtn svg { width:1.5rem; height:1.9rem; fill:#fff; flex:none; } .appbtn span { display:flex; flex-direction:column; line-height:1.05; }
-    .appbtn span { white-space:nowrap; } .appbtn small { font-size:.7rem; font-weight:500; } .appbtn b { font-size:1.4rem; font-weight:600; letter-spacing:-.01em; }
-    .appbtn-sm { padding:.3rem .8rem .3rem .65rem; border-radius:.7rem; gap:.4rem; } .appbtn-sm svg { width:1rem; height:1.25rem; } .appbtn-sm small { font-size:.5rem; } .appbtn-sm b { font-size:.9rem; }
+    /* ── Descarga: botón propio en la barra, insignia oficial de Apple (sin retocar ni animar) y transición a la tienda ── */
+    .getbtn { display:inline-flex; align-items:center; height:2rem; padding:0 .95rem; border-radius:999px; background:#2563eb; color:#fff; font-size:.82rem; font-weight:700; white-space:nowrap; transition:transform .15s, filter .15s; }
+    .getbtn:hover { color:#fff; filter:brightness(1.1); } .getbtn:active { transform:scale(.92); }
+    .badge { display:inline-block; line-height:0; border-radius:.55rem; } .badge img { height:3rem; width:auto; }
+    .getbtn:focus-visible, .badge:focus-visible { outline:3px solid var(--blue-l); outline-offset:4px; }
+    #go { position:fixed; inset:0; z-index:300; display:grid; place-items:center; visibility:hidden; pointer-events:none; overflow:hidden; background:linear-gradient(180deg,#001f66,#648ff7); clip-path:circle(0 at var(--x,50%) var(--y,50%)); transition:clip-path .45s ease, visibility 0s .45s; }
+    #go.on { visibility:visible; pointer-events:auto; clip-path:circle(150% at var(--x,50%) var(--y,50%)); transition:clip-path .6s cubic-bezier(.6,0,.2,1); }
+    .go-in { display:grid; justify-items:center; gap:1.6rem; color:#fff; font-weight:600; letter-spacing:-.01em; }
+    .go-mark { position:relative; width:5.5rem; height:5.5rem; }
+    .go-mark img { position:relative; width:100%; height:100%; border-radius:1.35rem; box-shadow:0 22px 50px rgba(0,10,50,.45); transform:scale(.5); opacity:0; transition:transform .5s .18s cubic-bezier(.34,1.56,.64,1), opacity .25s .18s; }
+    #go.on .go-mark img { transform:none; opacity:1; }
+    .go-mark i { position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,255,255,.55); opacity:0; }
+    #go.on .go-mark i { animation:go-ring 1.5s ease-out .25s infinite; } #go.on .go-mark i:nth-child(2) { animation-delay:.55s; } #go.on .go-mark i:nth-child(3) { animation-delay:.85s; }
+    @keyframes go-ring { from { transform:scale(.9); opacity:.9; } to { transform:scale(3.6); opacity:0; } }
+    .go-in p { margin:0; font-size:1.1rem; }
 
     /* ── Tipografía ── */
     h1, h2 { margin:0; font-weight:800; text-wrap:balance; }
@@ -169,7 +181,7 @@
     .hero .halo { width:46rem; height:46rem; left:50%; top:-14rem; transform:translateX(-50%); }
     .hero .wrap { position:relative; display:flex; flex-direction:column; }
     .hero-txt { display:flex; flex-direction:column; }
-    .hero .lead { margin-top:1.4rem; } .hero .appbtn { margin-top:1.9rem; align-self:flex-start; display:none; }
+    .hero .lead { margin-top:1.4rem; } .hero .badge { margin-top:1.9rem; align-self:flex-start; display:none; }
     .hero-shot { position:relative; width:min(74%,17rem); margin:2.5rem auto 0; height:clamp(19rem,90vw,29rem); overflow:hidden; -webkit-mask-image:linear-gradient(#000 74%, transparent); mask-image:linear-gradient(#000 74%, transparent); }
     .shot-d { display:none; }
     .dark .shot-d { display:block; }
@@ -204,7 +216,7 @@
     .priv li { padding:1.1rem 0; border-bottom:1px solid var(--line); font-size:1.2rem; font-weight:600; letter-spacing:-.01em; }
 
     /* ── Cierre y pie ── */
-    .end { padding:8rem 0 6rem; text-align:center; } .end h2 { max-width:42rem; margin:0 auto; } .end .appbtn { margin-top:2.25rem; } .end p { margin:1.5rem 0 0; color:var(--mut); font-size:.98rem; }
+    .end { padding:8rem 0 6rem; text-align:center; } .end h2 { max-width:42rem; margin:0 auto; } .end .badge { margin-top:2.25rem; } .end p { margin:1.5rem 0 0; color:var(--mut); font-size:.98rem; }
     footer { border-top:1px solid var(--line); padding:2.5rem 0; font-size:.88rem; color:var(--mut); }
     .foot { display:flex; flex-direction:column; align-items:center; gap:1.25rem; text-align:center; }
     .foot .id { display:flex; align-items:center; gap:.65rem; text-align:left; } .foot .id img { width:1.5rem; height:1.5rem; border-radius:.45rem; opacity:.8; }
@@ -212,14 +224,14 @@
     .foot nav { all:unset; display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:center; } .foot a:hover { color:var(--ink); }
 
     /* ── Escritorio ── */
-    @media (min-width:640px) { .brand span { display:inline; } .nav-in { padding:0 1.25rem; } .nav-r { gap:.65rem; } .appbtn-sm { padding:.3rem .8rem .3rem .65rem; } }
+    @media (min-width:640px) { .brand span { display:inline; } .nav-in { padding:0 1.25rem; } .nav-r { gap:.65rem; } }
     @media (min-width:900px) {
       .wrap { padding:0 1.5rem; }
       .foot { flex-direction:row; justify-content:space-between; gap:1.5rem; font-size:.82rem; } .foot p, .foot nav a, .foot .id small { white-space:nowrap; } .foot nav { flex-wrap:nowrap; gap:1.1rem; }
       h1 { font-size:clamp(3.4rem, 5.6vw, 4.6rem); } h2 { font-size:clamp(2.6rem, 4.6vw, 3.6rem); }
       .hero { padding:0; min-height:100svh; display:flex; align-items:center; } .hero .wrap { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr); align-items:center; gap:2rem; padding-top:8rem; padding-bottom:4rem; }
       .hero-shot { margin:0 0 0 auto; width:min(100%,16.5rem); height:auto; -webkit-mask-image:linear-gradient(#000 72%, transparent 97%); mask-image:linear-gradient(#000 72%, transparent 97%); }
-      .hero .lead { font-size:1.35rem; } .hero .appbtn { display:inline-flex; }
+      .hero .lead { font-size:1.35rem; } .hero .badge { display:inline-block; }
       .sec { padding:8rem 0 2rem; } .grid { grid-template-columns:1fr 1fr; gap:5rem; } .grid.rev .txt { order:2; }
       .priv { padding:10rem 0 2rem; } .priv ul { grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); } .priv li { border-bottom:0; padding:1.6rem 1.5rem 0 0; }
       .end { padding:11rem 0 8rem; }
@@ -273,7 +285,7 @@
           <svg id="icon-sun" viewBox="0 0 512 512" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
           <svg id="icon-moon" viewBox="0 0 384 512" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
         </button>
-        <a href="#" class="appbtn appbtn-sm" aria-label="App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small data-i18n="dl_small">Descarrega a l'</small><b>App Store</b></span></a>
+        <a href="https://apps.apple.com/app/finances-money-habits/id6829224173" class="getbtn" data-store><span data-i18n="get">Descarrega</span></a>
       </div>
     </div>
   </nav>
@@ -287,7 +299,7 @@
     <div class="hero-txt">
     <h1 class="rise d1"><span class="a" data-i18n="h1a">la teva actitud suma.</span><span class="b" data-i18n="h1b">els hàbits multipliquen.</span></h1>
     <p class="lead rise d2" data-i18n="hero_sub">La manera intel·ligent de gestionar les teves finances.</p>
-    <div class="rise d3"><a href="#" class="appbtn " aria-label="App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small data-i18n="dl_small">Descarrega a l'</small><b>App Store</b></span></a></div>
+    <div class="rise d3"><a href="https://apps.apple.com/app/finances-money-habits/id6829224173" class="badge" data-store aria-label="App Store"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="144" height="48" /></a></div>
     </div>
     <figure class="hero-shot rise d4" style="margin-bottom:0">
       <img class="shot shot-l" src="../assets/img/home-ca.webp" width="960" height="2087" alt="" fetchpriority="high" />
@@ -378,7 +390,7 @@ la teva privacitat.</h2>
 <section class="end">
   <div class="wrap reveal">
     <h2 data-i18n="end_t">La manera intel·ligent de gestionar les teves finances.</h2>
-    <a href="#" class="appbtn " aria-label="App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small data-i18n="dl_small">Descarrega a l'</small><b>App Store</b></span></a>
+    <a href="https://apps.apple.com/app/finances-money-habits/id6829224173" class="badge" data-store aria-label="App Store"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="144" height="48" /></a>
     <p data-i18n="end_p">Ofereix compres dins de l'app.</p>
   </div>
 </section>
@@ -401,10 +413,18 @@ la teva privacitat.</h2>
   </div>
 </footer>
 
+<!-- Transición al App Store -->
+<div id="go" aria-hidden="true">
+  <div class="go-in">
+    <div class="go-mark"><i></i><i></i><i></i><img src="../assets/logo.png" alt="" width="88" height="88" /></div>
+    <p data-i18n="go_t">Obrint l'App Store…</p>
+  </div>
+</div>
+
 <script>
 const DICT = {
   es: {
-    dl_small:'Descargar en el',
+    get:'Descargar', go_t:'Abriendo App Store…',
     h1a:'tu actitud suma.', h1b:'tus hábitos multiplican.', hero_sub:'La forma inteligente de gestionar tus finanzas.',
     img_home:'Pantalla de inicio de Finances con el saldo total y las cuentas.', img_plan:'Pantalla de presupuesto de Finances con las categorías de gasto.',
     f1_t:'Apple Pay registra solo.', f1_p:'Pagas con el móvil y el gasto aparece en la app.',
@@ -418,7 +438,7 @@ const DICT = {
     t_title:'Finances · La manera intel·ligent de gestionar les teves finances'
   },
   ca: {
-    dl_small:"Descarrega a l'",
+    get:"Descarrega", go_t:"Obrint l'App Store…",
     h1a:'la teva actitud suma.', h1b:'els hàbits multipliquen.', hero_sub:'La manera intel·ligent de gestionar les teves finances.',
     img_home:"Pantalla d'inici de Finances amb el saldo total i els comptes.", img_plan:'Pantalla de pressupost de Finances amb les categories de despesa.',
     f1_t:'Apple Pay registra sol.', f1_p:"Pagues amb el mòbil i la despesa apareix a l'app.",
@@ -432,7 +452,7 @@ const DICT = {
     t_title:'Finances · La manera intel·ligent de gestionar les teves finances'
   },
   en: {
-    dl_small:'Download on the',
+    get:'Download', go_t:'Opening the App Store…',
     h1a:'your attitude adds up.', h1b:'your habits multiply.', hero_sub:'The smart way to manage your finances.',
     img_home:'Finances home screen with the total balance and accounts.', img_plan:'Finances budget screen with spending categories.',
     f1_t:'Apple Pay logs it for you.', f1_p:'You pay with your phone and the expense shows up in the app.',
@@ -483,6 +503,28 @@ if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }); }, { threshold: 0.2 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 } else { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); }); }
+
+// al ir a la tienda: onda azul desde el punto tocado y después se abre el App Store
+(function () {
+  var go = document.getElementById('go'), still = window.matchMedia('(prefers-reduced-motion: reduce)'), t1, t2;
+  function hide() { clearTimeout(t1); clearTimeout(t2); go.classList.remove('on'); }
+  document.querySelectorAll('[data-store]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      // clic con teclas o botón central (abrir en otra pestaña) y «reducir movimiento»: enlace normal
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return;
+      e.preventDefault();
+      hide();
+      var r = a.getBoundingClientRect();
+      go.style.setProperty('--x', (e.clientX || r.left + r.width / 2) + 'px');
+      go.style.setProperty('--y', (e.clientY || r.top + r.height / 2) + 'px');
+      go.classList.add('on');
+      t1 = setTimeout(function () { location.href = a.href; }, 850);
+      // en el iPhone se abre la app del App Store y la web se queda detrás: la capa se retira sola
+      t2 = setTimeout(hide, 2600);
+    });
+  });
+  window.addEventListener('pageshow', hide);
+})();
 </script>
 </body>
 </html>

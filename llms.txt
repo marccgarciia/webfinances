@@ -3,7 +3,7 @@
 > Finances is an iPhone app (iOS 17 or later) to log income and expenses, set monthly budgets by category and see how your finances evolve month by month and year by year. It has no sign-up, never connects to your bank and keeps your data on your iPhone, with optional iCloud sync. Made in Catalonia (Spain) by Marc García-Cuevas de Paz.
 > Finances es una app para iPhone para apuntar ingresos y gastos, fijar presupuestos por categoría y ver tu evolución. Sin registro, sin conectar el banco y con los datos en tu iPhone (iCloud opcional).
 
-Status: launching soon on the App Store (iPhone only; no Android or web version).
+Status: available on the App Store, version 1.0 (iPhone only; no Android or web version): https://apps.apple.com/app/finances-money-habits/id6829224173
 Languages: Spanish, Catalan, English (more in preparation).
 Price: free to download, with optional in-app purchases (Finances Pro). Final prices are set in the App Store.
 
