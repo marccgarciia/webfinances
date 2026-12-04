@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Atajo de Apple Pay · Finances</title><meta name="robots" content="noindex" />
-<meta http-equiv="refresh" content="0; url=https://www.icloud.com/shortcuts/24062ff653e6457db04dc37884964970" />
+<!-- Sin JavaScript, igual que siempre: el atajo de iOS 27, con la automatización de Cartera dentro. -->
+<noscript><meta http-equiv="refresh" content="0; url=https://www.icloud.com/shortcuts/24062ff653e6457db04dc37884964970" /></noscript>
 <link rel="icon" href="/assets/logo.png" type="image/png" />
 <style>body{font-family:system-ui,-apple-system,sans-serif;background:#f5f5fa;color:#0b1020;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:1rem}
-img{width:5rem;height:5rem;border-radius:1.2rem}h1{font-size:1.4rem;margin:1rem 0 .3rem}p{margin:.2rem 0;color:#5b6476}
+img{width:5rem;height:5rem;border-radius:1.2rem}h1{font-size:1.4rem;margin:1rem 0 .3rem}p{margin:.2rem 0;color:#5b6476;max-width:22rem}
 a{display:inline-block;margin-top:1.2rem;padding:.8rem 1.4rem;border-radius:.9rem;background:#2563eb;color:#fff;text-decoration:none;font-weight:700}
 @media(prefers-color-scheme:dark){body{background:#0a0a0c;color:#fff}p{color:#9aa3b5}}</style></head>
 <body><main>
@@ -14,15 +15,43 @@ a{display:inline-block;margin-top:1.2rem;padding:.8rem 1.4rem;border-radius:.9re
 <a id="b" href="https://www.icloud.com/shortcuts/24062ff653e6457db04dc37884964970">Instalar atajo</a>
 </main>
 <script>
+// iOS 27 o más: el atajo lleva la automatización de Cartera dentro y se instala de una vez.
+const IOS27 = 'https://www.icloud.com/shortcuts/24062ff653e6457db04dc37884964970';
+// iOS 17–26 no entienden ese atajo (las variables salen en rojo): este usa «Entrada del atajo»
+// y la automatización se crea a mano. La app nueva abre /atajo-ios17; esta página la usa la 1.1.
+const IOS17 = 'https://www.icloud.com/shortcuts/364b2d99ffec43b8a4bbaeb6180c2dd8';
+
+// Desde iOS 26 la versión de iOS del navegador está congelada en 18_x, pero la de Safari va con la de iOS
+// («Version/27.0»). Sin ella (Chrome, Firefox…), solo se sabe seguro si es anterior a 18.6.
+// Si no se puede saber, el atajo de siempre.
+function oldIOS(ua) {
+  if (!/iPhone|iPod/.test(ua)) return false;
+  const safari = ua.match(/Version\/(\d+)/);
+  if (safari) return +safari[1] < 27;
+  const os = ua.match(/OS (\d+)_(\d+)/);
+  return !!os && (+os[1] < 18 || (+os[1] === 18 && +os[2] < 6));
+}
+
 const L = {
-  es: ['Abriendo el atajo…', 'Si no se abre solo, pulsa el botón desde tu iPhone.', 'Instalar atajo'],
-  ca: ['Obrint la drecera…', "Si no s'obre sola, prem el botó des del teu iPhone.", 'Instal·lar drecera'],
-  en: ['Opening the shortcut…', "If it doesn't open by itself, tap the button on your iPhone.", 'Install shortcut']
+  es: ['Abriendo el atajo…', 'Si no se abre solo, pulsa el botón desde tu iPhone.', 'Instalar atajo',
+       'Instala el atajo', 'Después, en Atajos: pestaña Automatización › + › Cartera. Marca tus tarjetas, activa «Ejecutar inmediatamente», toca Siguiente y elige el atajo «Finances».'],
+  ca: ['Obrint la drecera…', "Si no s'obre sola, prem el botó des del teu iPhone.", 'Instal·lar drecera',
+       'Instal·la la drecera', 'Després, a Dreceres: pestanya Automatització › + › Cartera. Marca les teves targetes, activa «Executar immediatament», toca Següent i tria la drecera «Finances».'],
+  en: ['Opening the shortcut…', "If it doesn't open by itself, tap the button on your iPhone.", 'Install shortcut',
+       'Install the shortcut', 'Then, in Shortcuts: Automation tab › + › Wallet. Select your cards, turn on “Run Immediately”, tap Next and choose the “Finances” shortcut.']
 };
 const l = (navigator.language || 'es').slice(0, 2), s = L[l] || L.es;
 document.documentElement.lang = L[l] ? l : 'es';
-document.getElementById('t').textContent = s[0];
-document.getElementById('d').textContent = s[1];
-document.getElementById('b').textContent = s[2];
-location.replace(document.getElementById('b').href);
+const b = document.getElementById('b');
+b.textContent = s[2];
+if (oldIOS(navigator.userAgent)) {
+  // No se abre solo: al volver de Atajos, aquí queda el paso que falta.
+  b.href = IOS17;
+  document.getElementById('t').textContent = s[3];
+  document.getElementById('d').textContent = s[4];
+} else {
+  document.getElementById('t').textContent = s[0];
+  document.getElementById('d').textContent = s[1];
+  location.replace(IOS27);
+}
 </script></body></html>
