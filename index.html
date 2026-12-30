@@ -112,7 +112,8 @@
   </script>
 
 
-  <link rel="preload" as="image" href="assets/img/home-es.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/img/iphone-es.webp" media="(max-width:899px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/img/mac-es.webp" media="(min-width:900px)" fetchpriority="high" />
   <style>
     /* ── Sistema de diseño: azul de la app, mucho aire y tipografía protagonista ── */
     :root { --blue:#3b82f6; --blue-l:#60a5fa; --blue-d:#1e40af; --bg:#f5f5fa; --ink:#0b1020; --mut:#5b6476; --line:rgba(15,23,42,.09); --h1a:#3b82f6; --h1b:#1e40af; --glass:rgba(245,245,250,.72); --maxw:64rem; --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,sans-serif; }
@@ -181,8 +182,22 @@
     .hero .halo { width:46rem; height:46rem; left:50%; top:-14rem; transform:translateX(-50%); }
     .hero .wrap { position:relative; display:flex; flex-direction:column; }
     .hero-txt { display:flex; flex-direction:column; }
+    .on { margin:.35rem 0 0; font-size:1.2rem; font-weight:700; letter-spacing:-.01em; }
     .hero .lead { margin-top:1.4rem; } .hero .badge { margin-top:1.9rem; align-self:flex-start; display:none; }
-    .hero-shot { position:relative; width:min(74%,17rem); margin:2.5rem auto 0; height:clamp(19rem,90vw,29rem); overflow:hidden; -webkit-mask-image:linear-gradient(#000 74%, transparent); mask-image:linear-gradient(#000 74%, transparent); }
+    /* Mac, iPad y iPhone: las medidas van en cqw (tanto por ciento del ancho del grupo) y así encogen juntos */
+    .devs { position:relative; container-type:inline-size; width:100%; max-width:40rem; margin:2.75rem auto 0; aspect-ratio:1/.87; }
+    .dev { position:absolute; }
+    .dev .scr { display:block; overflow:hidden; background:#05070d; box-shadow:0 0 0 1px rgba(148,163,184,.55), 0 2.6cqw 6cqw -2cqw rgba(30,64,175,.45); }
+    .dark .dev .scr { box-shadow:0 0 0 1px rgba(255,255,255,.3), 0 2.6cqw 6cqw -2cqw rgba(0,0,0,.8); }
+    .dev img { width:100%; height:auto; border-radius:inherit; }
+    .dev .scr > img { border-radius:var(--r); }
+    .mac { width:88cqw; left:6cqw; top:0; } .mac .scr { --r:1.1cqw; padding:1.3cqw; border-radius:2.3cqw 2.3cqw .6cqw .6cqw; }
+    .mac .base { display:block; position:relative; width:116%; left:-8%; height:2.1cqw; border-radius:.3cqw .3cqw 2cqw 2cqw; background:linear-gradient(#e3e7ee,#aab2c0); box-shadow:0 2cqw 4cqw -1cqw rgba(30,64,175,.35); }
+    .mac .base::after { content:""; position:absolute; left:50%; top:0; width:15%; height:42%; transform:translateX(-50%); border-radius:0 0 1cqw 1cqw; background:#98a1b1; }
+    .dark .mac .base { background:linear-gradient(#5a6170,#2b303b); } .dark .mac .base::after { background:#1c2029; }
+    .pad { width:51cqw; left:49cqw; top:42cqw; } .pad .scr { --r:1.1cqw; padding:1.3cqw; border-radius:2.3cqw; }
+    .pho { width:27cqw; left:0; top:25cqw; } .pho .scr { --r:3.5cqw; position:relative; padding:.8cqw; border-radius:4.3cqw; }
+    .pho .scr::after { content:""; position:absolute; left:50%; top:1.6cqw; width:7.8cqw; height:2.2cqw; transform:translateX(-50%); border-radius:2cqw; background:#000; }
     .shot-d { display:none; }
     .dark .shot-d { display:block; }
     .dark .shot-l { display:none; }
@@ -229,9 +244,12 @@
       .wrap { padding:0 1.5rem; }
       .foot { flex-direction:row; justify-content:space-between; gap:1.5rem; font-size:.82rem; } .foot p, .foot nav a, .foot .id small { white-space:nowrap; } .foot nav { flex-wrap:nowrap; gap:1.1rem; }
       h1 { font-size:clamp(3.4rem, 5.6vw, 4.6rem); } h2 { font-size:clamp(2.6rem, 4.6vw, 3.6rem); }
-      .hero { padding:0; min-height:100svh; display:flex; align-items:center; } .hero .wrap { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr); align-items:center; gap:2rem; padding-top:8rem; padding-bottom:4rem; }
-      .hero-shot { margin:0 0 0 auto; width:min(100%,16.5rem); height:auto; -webkit-mask-image:linear-gradient(#000 72%, transparent 97%); mask-image:linear-gradient(#000 72%, transparent 97%); }
-      .hero .lead { font-size:1.35rem; } .hero .badge { display:inline-block; }
+      .hero { padding:0; min-height:100svh; display:flex; align-items:center; } .hero .wrap { display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:center; gap:2rem; padding-top:8rem; padding-bottom:4rem; }
+      /* el grupo sale un poco por la derecha del ancho de la página para que el Mac se vea grande */
+      .devs { margin:0; width:calc(100% + clamp(0rem, (100vw - 64rem) / 2 - 1.5rem, 9rem)); max-width:none; aspect-ratio:1/.8; }
+      .mac { left:7cqw; } .pad { width:45cqw; left:54cqw; top:40cqw; } .pad .scr { --r:1cqw; padding:1.2cqw; border-radius:2.1cqw; }
+      .pho { width:17cqw; left:0; top:36cqw; } .pho .scr { --r:2.2cqw; padding:.5cqw; border-radius:2.7cqw; } .pho .scr::after { top:1cqw; width:4.9cqw; height:1.4cqw; }
+      .hero h1 { font-size:3.5rem; } .hero .lead, .on { font-size:1.35rem; } .hero .badge { display:inline-block; }
       .sec { padding:8rem 0 2rem; } .grid { grid-template-columns:1fr 1fr; gap:5rem; } .grid.rev .txt { order:2; }
       .priv { padding:10rem 0 2rem; } .priv ul { grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); } .priv li { border-bottom:0; padding:1.6rem 1.5rem 0 0; }
       .end { padding:11rem 0 8rem; }
@@ -299,12 +317,14 @@
     <div class="hero-txt">
     <h1 class="rise d1"><span class="a" data-i18n="h1a">tu actitud suma.</span><span class="b" data-i18n="h1b">tus hábitos multiplican.</span></h1>
     <p class="lead rise d2" data-i18n="hero_sub">La forma inteligente de gestionar tus finanzas.</p>
+    <p class="on rise d2" data-i18n="hero_on">En iPhone, iPad y Mac.</p>
     <div class="rise d3"><a href="https://apps.apple.com/app/apple-store/id6829224173?pt=129716643&amp;ct=Web&amp;mt=8" class="badge" data-store aria-label="App Store"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="144" height="48" /></a></div>
     </div>
-    <figure class="hero-shot rise d4" style="margin-bottom:0">
-      <img class="shot shot-l" src="assets/img/home-es.webp" width="960" height="2087" alt="" fetchpriority="high" />
-        <img class="shot shot-d" src="assets/img/home-dark-es.webp" width="960" height="2087" alt="" loading="lazy" />
-      <figcaption class="sr" data-i18n="img_home">Pantalla de inicio de Finances con el saldo total y las cuentas.</figcaption>
+    <figure class="devs rise d4">
+      <div class="dev mac"><span class="scr"><img class="shot-l" src="assets/img/mac-es.webp" width="1600" height="997" alt="" fetchpriority="high" /><img class="shot-d" src="assets/img/mac-dark-es.webp" width="1600" height="997" alt="" loading="lazy" /></span><span class="base"></span></div>
+      <div class="dev pad"><span class="scr"><img class="shot-l" src="assets/img/ipad-es.webp" width="1200" height="900" alt="" /><img class="shot-d" src="assets/img/ipad-dark-es.webp" width="1200" height="900" alt="" loading="lazy" /></span></div>
+      <div class="dev pho"><span class="scr"><img class="shot-l" src="assets/img/iphone-es.webp" width="640" height="1391" alt="" fetchpriority="high" /><img class="shot-d" src="assets/img/iphone-dark-es.webp" width="640" height="1391" alt="" loading="lazy" /></span></div>
+      <figcaption class="sr" data-i18n="img_home">Finances en un Mac, un iPad y un iPhone: estadísticas del año y pantalla de inicio.</figcaption>
     </figure>
   </div>
 </section>
@@ -426,7 +446,7 @@ const DICT = {
   es: {
     get:'Descargar', go_t:'Abriendo App Store…',
     h1a:'tu actitud suma.', h1b:'tus hábitos multiplican.', hero_sub:'La forma inteligente de gestionar tus finanzas.',
-    img_home:'Pantalla de inicio de Finances con el saldo total y las cuentas.', img_plan:'Pantalla de presupuesto de Finances con las categorías de gasto.',
+    hero_on:'En iPhone, iPad y Mac.', img_home:'Finances en un Mac, un iPad y un iPhone: estadísticas del año y pantalla de inicio.', img_plan:'Pantalla de presupuesto de Finances con las categorías de gasto.',
     f1_t:'Apple Pay registra solo.', f1_p:'Pagas con el móvil y el gasto aparece en la app.',
     n_t:'🍽️ Gasto apuntado: 29,77 € en Restaurantes', n_p:'Toca para revisarlo.', n_now:'ahora',
     f2_t:'Mira cómo evolucionas.', f2_p:'Mes a mes y año a año, sin hojas de cálculo.', chart_t:'Gráfico de barras que sube mes a mes: tu evolución.',
@@ -440,7 +460,7 @@ const DICT = {
   ca: {
     get:"Descarrega", go_t:"Obrint l'App Store…",
     h1a:'la teva actitud suma.', h1b:'els hàbits multipliquen.', hero_sub:'La manera intel·ligent de gestionar les teves finances.',
-    img_home:"Pantalla d'inici de Finances amb el saldo total i els comptes.", img_plan:'Pantalla de pressupost de Finances amb les categories de despesa.',
+    hero_on:"A l'iPhone, l'iPad i el Mac.", img_home:"Finances en un Mac, un iPad i un iPhone: estadístiques de l'any i pantalla d'inici.", img_plan:'Pantalla de pressupost de Finances amb les categories de despesa.',
     f1_t:'Apple Pay registra sol.', f1_p:"Pagues amb el mòbil i la despesa apareix a l'app.",
     n_t:'🍽️ Despesa apuntada: 29,77 € a Restaurants', n_p:'Toca per revisar-la.', n_now:'ara',
     f2_t:'Mira com evoluciones.', f2_p:'Mes a mes i any a any, sense fulls de càlcul.', chart_t:'Gràfic de barres que puja mes a mes: la teva evolució.',
@@ -454,7 +474,7 @@ const DICT = {
   en: {
     get:'Download', go_t:'Opening the App Store…',
     h1a:'your attitude adds up.', h1b:'your habits multiply.', hero_sub:'The smart way to manage your finances.',
-    img_home:'Finances home screen with the total balance and accounts.', img_plan:'Finances budget screen with spending categories.',
+    hero_on:'On iPhone, iPad and Mac.', img_home:'Finances on a Mac, an iPad and an iPhone: yearly statistics and home screen.', img_plan:'Finances budget screen with spending categories.',
     f1_t:'Apple Pay logs it for you.', f1_p:'You pay with your phone and the expense shows up in the app.',
     n_t:'🍽️ Expense logged: €29.77 in Restaurants', n_p:'Tap to review it.', n_now:'now',
     f2_t:'See how you evolve.', f2_p:'Month by month, year by year, no spreadsheets.', chart_t:'Bar chart rising month by month: your progress.',
